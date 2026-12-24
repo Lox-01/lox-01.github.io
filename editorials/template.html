@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Title - Aaron Likes Code</title>
+    <script>
+        (function () {
+            var saved = localStorage.getItem("theme");
+            var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+            var theme = saved || (prefersDark ? "dark" : "light");
+            document.documentElement.setAttribute("data-theme", theme);
+        })();
+    </script>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <a class="site-title" href="../index.html">Aaron Likes Code</a>
+            <nav>
+                <a href="../index.html">Home</a>
+                <a class="active" href="../editorials.html">Editorials</a>
+                <button class="theme-btn" id="theme-toggle" type="button">Dark</button>
+            </nav>
+        </header>
+
+        <main>
+            <article>
+                <h1>Editorial Title</h1>
+                <div class="meta">YYYY-MM-DD</div>
+
+                <p>Opening paragraph.</p>
+
+                <h2>Section Heading</h2>
+                <p>Section paragraph.</p>
+
+                <h2>Another Section</h2>
+                <p>Section paragraph.</p>
+            </article>
+        </main>
+
+        <footer>
+            <a href="../editorials.html">Back to Editorials</a>
+        </footer>
+    </div>
+    <script>
+        (function () {
+            var btn = document.getElementById("theme-toggle");
+            function syncLabel() {
+                var current = document.documentElement.getAttribute("data-theme");
+                btn.textContent = current === "dark" ? "Light" : "Dark";
+            }
+            syncLabel();
+            btn.addEventListener("click", function () {
+                var next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+                document.documentElement.setAttribute("data-theme", next);
+                localStorage.setItem("theme", next);
+                syncLabel();
+            });
+        })();
+    </script>
+</body>
+</html>
