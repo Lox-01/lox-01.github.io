@@ -1,0 +1,236 @@
+jane-street-puzzles.html
+100%
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Three Months of Jane Street Puzzles - Aaron Likes Code</title>
+    <script>
+        (function () {
+            var saved = localStorage.getItem("theme");
+            var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+            var theme = saved || (prefersDark ? "dark" : "light");
+            document.documentElement.setAttribute("data-theme", theme);
+        })();
+    </script>
+    <link rel="stylesheet" href="../style.css">
+    <style>
+        .puzzle-index {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin: 28px 0 36px;
+        }
+
+        .puzzle-card {
+            display: block;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            background-color: var(--surface);
+            padding: 14px 16px;
+            text-decoration: none;
+            color: var(--text);
+        }
+
+        .puzzle-card:hover {
+            text-decoration: none;
+            border-color: var(--muted);
+        }
+
+        .puzzle-month {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.78rem;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            margin-bottom: 4px;
+        }
+
+        .puzzle-name {
+            font-weight: 600;
+            font-size: 0.98rem;
+            margin-bottom: 6px;
+            color: var(--text);
+        }
+
+        .puzzle-tag {
+            font-size: 0.82rem;
+            color: var(--muted);
+        }
+
+        .puzzle-entry {
+            padding-top: 28px;
+            margin-top: 32px;
+            border-top: 1px solid var(--border);
+        }
+
+        .puzzle-entry h2 {
+            margin: 0 0 6px;
+        }
+
+        .entry-meta {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.84rem;
+            color: var(--muted);
+            margin-bottom: 18px;
+        }
+
+        .callout {
+            border-left: 3px solid var(--border);
+            background-color: var(--surface);
+            padding: 12px 16px;
+            margin: 18px 0;
+            font-size: 0.94rem;
+            color: var(--subtle);
+        }
+
+        .callout p:last-child {
+            margin-bottom: 0;
+        }
+
+        .status-box {
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            background-color: var(--surface);
+            padding: 16px 18px;
+            margin: 18px 0;
+        }
+
+        .status-label {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.8rem;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            margin-bottom: 6px;
+        }
+
+        .status-box p:last-child {
+            margin-bottom: 0;
+        }
+
+        footer {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        @media (max-width: 620px) {
+            .puzzle-index {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <a class="site-title" href="../index.html">Aaron Likes Code</a>
+            <nav>
+                <a href="../index.html">Home</a>
+                <a class="active" href="../editorials.html">Editorials</a>
+                <button class="theme-btn" id="theme-toggle" type="button">Dark</button>
+            </nav>
+        </header>
+
+        <main>
+            <article>
+                <h1>Three Months of Jane Street Puzzles</h1>
+                <div class="meta">2026-12-24 &middot; October, November, and December 2026</div>
+
+                <p>One of the best parts about Jane Street's monthly puzzles is that you never really know what kind of problem you're walking into. One month you're basically writing a mathematical optimization model to survive an 11x11 grid, and the next month you're staring at a page of scrambled letters and emojis over sushi trying to figure out what the rules even are.</p>
+
+                <p>This isn't a step-by-step tutorial like my Count Triangles writeup. It's more of a quick retrospective on the last three monthly puzzles I solved: October's <em>It's a Metric, Too</em>, November's <em>Pressure Points</em>, and December's <em>Shadowboxing</em>.</p>
+
+                <div class="puzzle-index">
+                    <a class="puzzle-card" href="#october">
+                        <div class="puzzle-month">October 2026</div>
+                        <div class="puzzle-name">It's a Metric, Too</div>
+                        <div class="puzzle-tag">Grid partition + OR-Tools</div>
+                    </a>
+                    <a class="puzzle-card" href="#november">
+                        <div class="puzzle-month">November 2026</div>
+                        <div class="puzzle-name">Pressure Points</div>
+                        <div class="puzzle-tag">Wordplay, emojis, and sushi</div>
+                    </a>
+                    <a class="puzzle-card" href="#december">
+                        <div class="puzzle-month">December 2026</div>
+                        <div class="puzzle-name">Shadowboxing</div>
+                        <div class="puzzle-tag">Solved (no spoilers yet)</div>
+                    </a>
+                </div>
+
+                <section class="puzzle-entry" id="october">
+                    <h2>October: It's a Metric, Too</h2>
+                    <div class="entry-meta">Status: Solved &middot; Answer: 408,951 &middot; Approach: Constraint Solving (OR-Tools)</div>
+
+                    <p>October's puzzle was a pun on Jane Street's older <em>It's Symmetric!</em> puzzles, and honestly, it was brutal. You're handed an 11-by-11 grid with 33 numbers scattered across it, and you have to partition the entire board into connected, symmetric "states" of one or more squares.</p>
+
+                    <p>If a state's center of symmetry lands on a square inside that state, that square is the state's capitol (and a single-square state is automatically its own capitol, while a symmetric ring wrapped around an excluded center doesn't get one). Moving between any two adjacent squares costs the smaller of their two state sizes, and every numbered clue on the grid gives the cheapest possible travel cost from that square to the nearest capitol anywhere on the board. Once you reconstruct the whole map, you replace each cell with the size of its state, sum every row, and submit the sum of the squares of those eleven row sums.</p>
+
+                    <p>You can chip away at parts of the grid by hand. Adjacent clues put lower bounds on state sizes, and any clue of <code>1</code> has to sit next to a singleton capitol, which locks down a few local pieces. Beyond those footholds, though, the global interactions get out of hand fast. Every time you change one state's shape, you potentially shift its symmetry, create or destroy a capitol, and change shortest-path costs across half the board.</p>
+
+                    <p>I ended up pulling out Google OR-Tools to attack it with constraint solving. Even with a solver doing the heavy lifting, this one was still pretty difficult. You can't just throw the 33 numbers into a script and walk away. You have to carefully encode connectivity, geometric symmetry, capitol detection, and shortest-path distance constraints all at the same time without letting the search space blow up. Getting the model tight enough to actually converge on the valid 16-state partition (including a massive 37-cell state in the middle of the board) took real work, and verifying that the final map hit all 33 distance clues cleanly to produce <code>408,951</code> felt great once it finally clicked.</p>
+                </section>
+
+                <section class="puzzle-entry" id="november">
+                    <h2>November: Pressure Points</h2>
+                    <div class="entry-meta">Status: Solved &middot; Approach: Pattern Recognition &amp; Lateral Thinking</div>
+
+                    <p>November was total genre whiplash. Instead of weighted graph metrics and integer programming, Jane Street just gave us a title (<em>Pressure Points</em>) and a weird, instructionless list of scrambled strings of letters paired with emojis. No rules, no grid, no explanation of what you're even supposed to do with the text.</p>
+
+                    <p>I was actually working on it at a sushi restaurant with a friend of mine from California who had come over to Dallas to watch League of Legends Worlds games with me. We were sitting there staring at the jumbled letters, trying to pull recognizable words out of the noise, when I suddenly noticed <code>MERCURY</code>.</p>
+
+                    <p>My friend immediately went, "Okay, look for other planets." Sure enough, we spotted <code>EARTH</code>. For about thirty seconds we thought we had it cracked, so we started scanning the rest of the list for Mars, Venus, Jupiter, anything else in the solar system. Nothing. Complete dead end.</p>
+
+                    <p>That's when my friend threw out the idea of <strong>Queen</strong> as a band. Everything fell into place right there. Wait a second: there's an emoji for Queen, and <code>MERCURY</code> wasn't a planet at all. It was <strong>Freddie Mercury</strong>.</p>
+
+                    <div class="callout">
+                        <p>Once you connect the Queen emoji to Freddie Mercury, the rest of the row gives you Brian May and Roger Taylor, leaving John Deacon missing. That's the famous four-person diamond formation from the <em>Queen II</em> album cover (North, East, South, West).</p>
+                    </div>
+
+                    <p>That turned out to be the whole mechanic of the puzzle. Each emoji points to a recognizable four-way directional or diamond layout (like the <em>Queen II</em> cover, or the four directions on a video game D-pad, or a cosmic quartet with Earth, Sun, Heaven, and Moon). Each scrambled string contains the letters of three of the items from that four-point layout plus one extra letter, leaving one member and its compass direction missing. Put the missing directions and extra letters together across the whole list and you can extract the final answer.</p>
+
+                    <p>I didn't finish the whole thing at the sushi table, so I sat down and worked through the rest of the list later that day. Still, if my friend hadn't tossed out Queen while we were stuck looking for planets, I probably would've stayed trapped on the solar system red herring for a lot longer.</p>
+                </section>
+
+                <section class="puzzle-entry" id="december">
+                    <h2>December: Shadowboxing</h2>
+                    <div class="entry-meta">Status: Solved &middot; Writeup Pending</div>
+
+                    <div class="status-box">
+                        <div class="status-label">Spoiler Policy</div>
+                        <p>I've already solved December's puzzle, <em>Shadowboxing</em>, and submitted my answer. Because the puzzle is still live and people are actively working on it, I'm not posting the solution or any hints yet.</p>
+                    </div>
+
+                    <p>Once December wraps up and Jane Street closes submissions and posts the official solution, I'll come back and add a breakdown of how this one went. For now, three for three over the last three months feels like a pretty solid streak.</p>
+                </section>
+            </article>
+        </main>
+
+        <footer>
+            <a href="../editorials.html">Back to Editorials</a>
+            <span>Aaron Ochakovsky</span>
+        </footer>
+    </div>
+    <script>
+        (function () {
+            var btn = document.getElementById("theme-toggle");
+            function syncLabel() {
+                var current = document.documentElement.getAttribute("data-theme");
+                btn.textContent = current === "dark" ? "Light" : "Dark";
+            }
+            syncLabel();
+            btn.addEventListener("click", function () {
+                var next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+                document.documentElement.setAttribute("data-theme", next);
+                localStorage.setItem("theme", next);
+                syncLabel();
+            });
+        })();
+    </script>
+</body>
+</html>
+Displaying jane-street-puzzles.html.
